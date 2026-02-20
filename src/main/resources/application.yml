@@ -1,4 +1,8 @@
 spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:openai-api-key}
+      base-url: ${OPENAI_BASE_URL:openai-base-url}
   profiles:
     active:
   mail:
