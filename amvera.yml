@@ -6,7 +6,7 @@ meta:
     version: 21
 build:
   image: null
-  args: spring-boot:repackage
+  args: mvn clean package -DskipTests
   artifacts:
     ? ""
     : ""
