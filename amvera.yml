@@ -5,8 +5,14 @@ meta:
     name: maven
     version: 21
 build:
-  args: spring-boot:repackage
+  image: null
+  args: ""
+  artifacts:
+    target/*.jar: /
 run:
+  persistenceMount: /data
+  image: null
   jarName: target-angle-0.0.1-SNAPSHOT.jar
   containerPort: 8080
-  persistenceMount: /data
+  singleton: true
+  zeroDowntime: false
