@@ -8,8 +8,7 @@ build:
   image: null
   args: clean package -DskipTests
   artifacts:
-    ? ""
-    : ""
+    target/*: /
 run:
   persistenceMount: /data
   image: ""
