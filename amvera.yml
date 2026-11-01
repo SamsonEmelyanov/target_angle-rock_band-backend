@@ -13,7 +13,7 @@ build:
 run:
   persistenceMount: /data
   image: ""
-  jarName: target-angle-backend-0.0.1-SNAPSHOT.jar
+  jarName: null
   containerPort: 8080
   singleton: true
   zeroDowntime: false
