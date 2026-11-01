@@ -8,7 +8,8 @@ build:
   image: null
   args: ""
   artifacts:
-    target/*.jar: /
+    ? ""
+    : ""
 run:
   persistenceMount: /data
   image: null
