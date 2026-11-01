@@ -6,9 +6,9 @@ meta:
     version: 21
 build:
   image: null
-  args: spring-boot:repackage
+  args: clean package -DskipTests
   artifacts:
-    target/*: /
+    target/*.jar: /
 run:
   persistenceMount: /data
   image: ""
