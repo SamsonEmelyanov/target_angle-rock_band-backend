@@ -12,7 +12,7 @@ build:
     : ""
 run:
   persistenceMount: /data
-  image: ""
+  image: target/*
   jarName: target-angle-0.0.1-SNAPSHOT.jar
   containerPort: 8080
   singleton: true
