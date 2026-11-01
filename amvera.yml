@@ -6,13 +6,13 @@ meta:
     version: 21
 build:
   image: null
-  args: ""
+  args: spring-boot:repackage
   artifacts:
     ? ""
     : ""
 run:
   persistenceMount: /data
-  image: null
+  image: ""
   jarName: target-angle-0.0.1-SNAPSHOT.jar
   containerPort: 8080
   singleton: true
