@@ -13,5 +13,8 @@
    STRIPE_NAME=логин клиента STRIPE("stripe-name")
    OAUTH2_REDIRECT_URI=URL фронтенда для редиректа при авторизации через OAUTH2("http://localhost:3000/registration/oauth2/redirect")
    SERVER_PORT=порт приложения(8080)
+   AMVERA_API_TOKEN=токен доступа к ИИ-модели от веб хостинга АМВЕРА
+   AMVERA_AI_BASE_URL=URL ИИ-модели от веб хостинга АМВЕРА
+   AMVERA_MODEL_NAME=Используемая ИИ-модель(например: gpt-4.1)
 3. Запустить приложение с учетом переменных окружения. Для INTELLIJ IDEA:
    Run -> Edit Configuration -> Указать путь к .env в Environment variables.

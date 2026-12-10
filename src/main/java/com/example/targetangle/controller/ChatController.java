@@ -18,6 +18,7 @@ import java.util.List;
 
 
 @Controller
+@ResponseBody
 //@CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class ChatController {

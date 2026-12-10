@@ -1,8 +1,4 @@
 spring:
-  ai:
-    openai:
-      api-key: ${OPENAI_API_KEY:openai-api-key}
-      base-url: ${OPENAI_BASE_URL:openai-base-url}
   profiles:
     active:
   mail:
@@ -85,3 +81,8 @@ app:
       - myiosapp://oauth2/redirect
 server:
   port: ${SERVER_PORT:8080}
+
+amvera:
+  api-key: ${AMVERA_API_TOKEN:-}
+  base-url: ${AMVERA_AI_BASE_URL:-}
+  model-name: ${AMVERA_MODEL_NAME:gpt-4.1}

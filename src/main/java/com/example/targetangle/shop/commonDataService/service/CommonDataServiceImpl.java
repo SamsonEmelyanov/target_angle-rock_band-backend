@@ -16,6 +16,8 @@ import com.example.targetangle.shop.commonDataService.model.HomeTabsDataResponse
 import com.example.targetangle.shop.commonDataService.model.MainScreenResponse;
 import com.example.targetangle.shop.commonDataService.model.SearchSuggestionResponse;
 import com.example.targetangle.shop.commonDataService.service.interfaces.CommonDataService;
+import dev.langchain4j.agent.tool.Tool;
+import lombok.RequiredArgsConstructor;
 import org.javatuples.Pair;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
@@ -27,37 +29,19 @@ import java.lang.reflect.Type;
 import java.util.*;
 
 @Service
+@RequiredArgsConstructor
 public class CommonDataServiceImpl implements CommonDataService {
 
-    @Autowired
-    private ProductInfoRepository productInfoRepository;
-
-    @Autowired
-    private GenderCategoryRepository genderCategoryRepository;
-
-    @Autowired
-    private ApparelCategoryRepository apparelCategoryRepository;
-
-    @Autowired
-    private ProductBrandCategoryRepository productBrandCategoryRepository;
-
-    @Autowired
-    private BrandImagesRepository brandImagesRepository;
-
-    @Autowired
-    private ApparelImagesRepository apparelImagesRepository;
-
-    @Autowired
-    private CarouselImagesRepository carouselImagesRepository;
-
-    @Autowired
-    private SortByCategoryRepository sortByCategoryRepository;
-
-    @Autowired
-    private SongInfoRepository songInfoRepository;
-
-    @Autowired
-    private ModelMapper modelMapper;
+    private final ProductInfoRepository productInfoRepository;
+    private final GenderCategoryRepository genderCategoryRepository;
+    private final ApparelCategoryRepository apparelCategoryRepository;
+    private final ProductBrandCategoryRepository productBrandCategoryRepository;
+    private final BrandImagesRepository brandImagesRepository;
+    private final ApparelImagesRepository apparelImagesRepository;
+    private final CarouselImagesRepository carouselImagesRepository;
+    private final SortByCategoryRepository sortByCategoryRepository;
+    private final SongInfoRepository songInfoRepository;
+    private final ModelMapper modelMapper;
 
     private HashMap<String, String> getConditionMapFromQuery(String queryParams) {
         // append :: at the end so that we can split even if there is just one condition
@@ -144,10 +128,22 @@ public class CommonDataServiceImpl implements CommonDataService {
         return resultMap;
     }
 
+    @Tool("Получить весь список товаров из магазина")
     public List <ProductInfo> getAllProduct(){
         return productInfoRepository.findAll();
     }
 
+    @Tool("Получить список песен группы:" +
+            "1. ГЕТТО\n: жанр - альтернативный рок," +
+            "2. Забвение\n : жанр - метал," +
+            "3. Судьба\n: жанр - альтернативный рок," +
+            "4. Ведьма-ночь\n: жанр - альтернативный рок," +
+            "5. Вперед\n: жанр - метал," +
+            "6. Игра\n: жанр - метал," +
+            "7. Ракурс цели\n: жанр - альтернативный рок/метал," +
+            "8. Живи, пока живой...\n: жанр - поп-рок," +
+            "9. Метрополитен\n: жанр - альтернативный рок," +
+            "10. Шторм\n: жанр - метал.")
     @Override
     public List<SongInfo> getAllSongs() {
         return songInfoRepository.findAll();
